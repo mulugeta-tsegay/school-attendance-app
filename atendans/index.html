@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="am">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>School Attendance Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="dashboard-container">
+        <!-- የግራ ጎን ማውጫ -->
+        <aside class="sidebar">
+            <div class="logo">
+                <h2>School-App</h2>
+            </div>
+            <nav class="nav-links">
+                <a href="index.html" class="active">📊 የዛሬ መዝገብ (Today)</a>
+                <a href="history.html">📅 የወር ታሪክ (History)</a>
+            </nav>
+            <div class="sidebar-footer">
+                <p>ዛሬ: <span id="current-date"></span></p>
+            </div>
+        </aside>
+
+        <!-- ዋናው ይዘት -->
+        <main class="main-content">
+            <header class="main-header">
+                <h1>የትምህርት ቤት ተማሪዎች መገኘት መቆጣጠሪያ</h1>
+                <!-- 🏫 የክፍል መምረጫ Dropdown -->
+                <div class="class-selector-zone">
+                    <label for="class-select"><strong>ክፍል ይምረጡ:</strong> </label>
+                    <select id="class-select">
+                        <option value="Grade-9A">Grade 9-A</option>
+                        <option value="Grade-10A">Grade 10-A</option>
+                        <option value="Grade-11A">Grade 11-A</option>
+                        <option value="Grade-12A">Grade 12-A</option>
+                    </select>
+                </div>
+            </header>
+
+            <div class="cards-grid">
+                <div class="card card-total">
+                    <h3>በክፍሉ ያሉ ተማሪዎች</h3>
+                    <p id="total-students">0</p>
+                </div>
+                <div class="card card-present">
+                    <h3>ዛሬ የመጡ</h3>
+                    <p id="present-count">0</p>
+                </div>
+                <div class="card card-absent">
+                    <h3>ዛሬ የቀሩ</h3>
+                    <p id="absent-count">0</p>
+                </div>
+            </div>
+
+            <div class="content-grid">
+                <!-- አዲስ ተማሪ መመዝገቢያ -->
+                <div class="form-section">
+                    <h3 id="form-title">ወደ Grade 9-A ተማሪ ጨምር</h3>
+                    <form id="student-form">
+                        <div class="input-group">
+                            <input type="text" id="student-name" placeholder="የተማሪ ስም ያስገቡ" required>
+                        </div>
+                        <div class="input-group">
+                            <input type="text" id="student-id" placeholder="መታወቂያ (ID) ያስገቡ" required>
+                        </div>
+                        <button type="submit" class="btn-add">ተማሪ ጨምር +</button>
+                    </form>
+                </div>
+
+                <!-- የዛሬ መገኘት ሰንጠረዥ -->
+                <div class="table-section">
+                    <div class="table-header">
+                        <h3 id="table-title">የዛሬ ተማሪዎች ዝርዝር</h3>
+                        <button class="btn-submit" id="save-btn">መረጃውን መዝግብ (Save)</button>
+                    </div>
+                    <div class="table-responsive">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>የተማሪ ስም</th>
+                                    <th>መታወቂያ (ID)</th>
+                                    <th>የመገኘት ሁኔታ</th>
+                                    <th>ድርጊት</th>
+                                </tr>
+                            </thead>
+                            <tbody id="student-table-body"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

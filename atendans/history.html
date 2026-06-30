@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="am">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Monthly History - Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="dashboard-container">
+        <!-- የግራ ጎን ማውጫ -->
+        <aside class="sidebar">
+            <div class="logo">
+                <h2>School-App</h2>
+            </div>
+            <nav class="nav-links">
+                <a href="index.html">📊 የዛሬ መዝገብ (Today)</a>
+                <a href="history.html" class="active">📅 የወር ታሪክ (History)</a>
+            </nav>
+            <div class="sidebar-footer">
+                <p>ዛሬ: <span id="current-date"></span></p>
+            </div>
+        </aside>
+
+        <!-- ዋናው ይዘት -->
+        <main class="main-content">
+            <section class="history-dashboard">
+                <div class="history-header">
+                    <div>
+                        <h1>📅 የወር መዝገብ ታሪክ ዳሽቦርድ</h1>
+                        <p style="color: #64748b; margin: 5px 0 0 0;">የክፍል እና የቀን ታሪክ ይፈልጉ</p>
+                    </div>
+                    <div class="history-filter" style="flex-wrap: wrap;">
+                        <select id="history-class-select" style="padding: 8px; border: 1px solid #e2e8f0; border-radius: 6px;">
+                            <option value="Grade-9A">Grade 9-A</option>
+                            <option value="Grade-10A">Grade 10-A</option>
+                            <option value="Grade-11A">Grade 11-A</option>
+                            <option value="Grade-12A">Grade 12-A</option>
+                        </select>
+                        <input type="date" id="history-date">
+                        <button id="view-history-btn" class="btn-history">ታሪክ ፈልግ</button>
+                    </div>
+                </div>
+
+                <!-- የታሪክ ማጠቃለያ ሪፖርት -->
+                <div class="history-report" id="history-report-box" style="display: none; margin-top: 20px;">
+                    <div class="report-card">
+                        <h4>የዚያን ቀን የመገኘት ምጣኔ</h4>
+                        <p id="history-percentage">0%</p>
+                    </div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>የተማሪ ስም</th>
+                                <th>መታወቂያ (ID)</th>
+                                <th>የነበረው ሁኔታ</th>
+                            </tr>
+                        </thead>
+                        <tbody id="history-table-body"></tbody>
+                    </table>
+                </div>
+                <p id="no-history-msg" class="error-msg" style="margin-top: 20px;">በዚህ ቀን የተመዘገበ የታሪክ መረጃ የለም!</p>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
